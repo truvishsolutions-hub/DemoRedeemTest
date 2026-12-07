@@ -1,0 +1,186 @@
+/* "How to redeem" button + slide-out card — phones only */
+.rg {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .rg {
+    display: block;
+    position: absolute;
+    top: calc(14px + env(safe-area-inset-top));
+    right: 14px;
+    z-index: 20;
+    font-family: "Manrope", "Lato", sans-serif;
+  }
+
+  /* same look as the back button on the left */
+  .rg__btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #11B6A3;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    box-shadow: 0 6px 16px rgba(8, 31, 36, 0.12);
+    transition: transform 0.2s ease;
+  }
+
+  .rg__btn:active {
+    transform: scale(0.94);
+  }
+
+  .rg.is-open .rg__btn {
+    color: #fff;
+    background: linear-gradient(135deg, #11B6A3, #27D3C1);
+    border-color: transparent;
+  }
+
+  .rg__panel {
+    position: absolute;
+    top: 0;
+    right: 52px;
+    width: min(250px, calc(100vw - 90px));
+    padding: 14px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid #DFE9EA;
+    box-shadow: 0 18px 40px rgba(8, 31, 36, 0.18);
+    transform-origin: right top;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px) scale(0.94);
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      visibility 0s linear 0.25s;
+  }
+
+  .rg.is-open .rg__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      visibility 0s;
+  }
+
+  .rg__title {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0D2C33;
+  }
+
+  .rg__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .rg__list li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* line linking the step icons */
+  .rg__list li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    height: 10px;
+    border-left: 2px dashed #B9DCD8;
+  }
+
+  .rg__list li.is-done:not(:last-child)::after {
+    border-left-style: solid;
+    border-color: #11B6A3;
+  }
+
+  .rg__icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    color: #3B6067;
+    background: #F1F7F7;
+    border: 1px solid #DFE9EA;
+  }
+
+  .is-active .rg__icon {
+    color: #fff;
+    background: linear-gradient(135deg, #11B6A3, #27D3C1);
+    border-color: transparent;
+    box-shadow: 0 6px 14px rgba(17, 182, 163, 0.3);
+  }
+
+  .is-done .rg__icon {
+    color: #11B6A3;
+    background: #D8F5F1;
+    border-color: #83DED4;
+  }
+
+  .rg__text {
+    display: grid;
+    min-width: 0;
+  }
+
+  .rg__text b {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0D2C33;
+  }
+
+  .rg__text small {
+    font-size: 11.5px;
+    color: #6B8588;
+  }
+
+  /* the card's steps strip is replaced by this button on phones */
+  .lp .lp__card .lp__trusted--card {
+    display: none !important;
+  }
+}
+
+/* ===== bottom-right instead of top-right; card opens upward beside it ===== */
+@media (max-width: 767px) {
+  .rg {
+    top: auto;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    right: 12px;
+  }
+
+  .rg__panel {
+    top: auto;
+    bottom: 0;
+    transform-origin: right bottom;
+  }
+
+  /* keep the "Need help?" footer text clear of the button */
+  .lp .tc-footer {
+    padding-left: 58px !important;
+    padding-right: 58px !important;
+  }
+}
+
+/* narrow phones: give the footer text the room on the left so it stays on 2 lines */
+@media (max-width: 400px) {
+  .lp .tc-footer {
+    padding-left: 8px !important;
+    padding-right: 54px !important;
+  }
+
+  .rg {
+    right: 10px;
+  }
+}

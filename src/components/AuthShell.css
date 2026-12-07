@@ -1,0 +1,310 @@
+/* =========================================================
+   Phone / OTP step – form pieces only.
+   Page layout comes from CodeEnter/TruvCod.css (landing).
+========================================================= */
+
+.ap__back {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 14px;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #0D2C33;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(8, 31, 36, 0.12);
+}
+
+/* desktop: back button sits left of the top-bar logo */
+@media (min-width: 768px) {
+  .lp__top--with-back {
+    padding-left: max(80px, 5vw + 56px);
+  }
+
+  .ap__back {
+    top: 20px;
+    left: max(20px, 5vw - 8px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .ap__back {
+    top: 28px;
+  }
+}
+
+.ap__form {
+  text-align: left;
+}
+
+.lp__card-title em,
+.lp__mhead h2 em {
+  font-family: inherit !important;
+  font-style: normal;
+  color: #11B6A3;
+}
+
+.lp__card-sub strong,
+.lp__mhead p strong {
+  color: #0D2C33;
+  white-space: nowrap;
+}
+
+.ap__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0D2C33;
+  margin: 0 0 8px 2px;
+}
+
+/* ---------- phone field (same look as the code field) ---------- */
+
+.ap-field {
+  display: flex;
+  align-items: center;
+  height: clamp(54px, 7dvh, 62px);
+  border: 2px solid #83DED4;
+  border-radius: 16px;
+  background: #F0FBF9;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ap-field:focus-within {
+  border-color: #11B6A3;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(17, 182, 163, 0.14);
+}
+
+.ap-field__prefix {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-right: 2px solid #DFE9EA;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0D2C33;
+}
+
+.ap-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #0D2C33;
+}
+
+.ap-field input::placeholder {
+  color: #819FA4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ap-field input:disabled {
+  color: #3B6067;
+}
+
+/* ---------- OTP boxes ---------- */
+
+.ap-otp {
+  display: flex;
+  gap: clamp(8px, 3vw, 14px);
+  margin-bottom: 14px;
+}
+
+.ap-otp input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(56px, 7.5dvh, 66px);
+  border: 2px solid #83DED4;
+  border-radius: 16px;
+  background: #F0FBF9;
+  text-align: center;
+  font-size: clamp(22px, 6.4vw, 28px);
+  font-weight: 800;
+  color: #0D2C33;
+  outline: none;
+  caret-color: #11B6A3;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+
+.ap-otp input:focus {
+  border-color: #11B6A3;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(17, 182, 163, 0.14);
+  transform: translateY(-2px);
+}
+
+.ap-otp input.is-filled {
+  border-color: #11B6A3;
+  background: #D8F5F1;
+  animation: ap-pop 0.22s ease-out;
+}
+
+@keyframes ap-pop {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- button (identical to the landing Continue) ---------- */
+
+.ap-btn {
+  position: relative;
+  width: 100%;
+  height: clamp(54px, 7dvh, 62px);
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #11B6A3 0%, #11B6A3 45%, #27D3C1 100%);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(17, 182, 163, 0.32);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.ap-btn:hover {
+  filter: brightness(1.05);
+}
+
+.ap-btn:active {
+  transform: scale(0.98);
+}
+
+.ap-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: ap-sweep 3.5s 1.2s ease-in-out infinite;
+}
+
+@keyframes ap-sweep {
+  0% { left: -60%; }
+  40%, 100% { left: 130%; }
+}
+
+/* ---------- OTP links ---------- */
+
+.ap-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.ap-link {
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3B6067;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.ap-link--primary {
+  color: #11B6A3;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-btn::after {
+    animation: none;
+  }
+}
+
+/* desktop card title on one line, like the landing card */
+.lp__card-title br {
+  display: none;
+}
+
+/* bigger, easy-to-read 10-digit mobile number */
+.ap-field {
+  height: clamp(58px, 7.5dvh, 66px);
+}
+
+.ap-field__prefix {
+  font-size: 19px;
+  padding: 0 16px;
+}
+
+.ap-field input {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-field input::placeholder {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@media (max-width: 360px) {
+  .ap-field input {
+    font-size: 19px;
+    letter-spacing: 0.08em;
+  }
+}
+
+.ap-notice {
+  margin: -4px 0 12px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #11B6A3;
+}
+
+.ap-btn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.ap-link:disabled {
+  color: #819FA4;
+  cursor: default;
+}
+
+/* ===== Desktop: code / phone / OTP cards are exactly the same size =====
+   Field + button heights match the code page (58px). */
+@media (min-width: 768px) {
+  .ap-field,
+  .ap-otp input,
+  .ap-btn {
+    height: 58px;
+  }
+}
+
+/* OTP card: links row replaces the secure line; pad it to the same height */
+@media (min-width: 768px) {
+  .lp__card:has(.ap-otp) .ap-links {
+    margin-top: 21px;
+  }
+}

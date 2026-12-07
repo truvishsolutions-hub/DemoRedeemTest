@@ -1,0 +1,259 @@
+:root {
+  /* ===== Truvish palette ===== */
+  --tv-deep: #081F24;
+  --tv-deep-1: #29454A;
+  --tv-deep-2: #6B8588;
+  --tv-deep-3: #DCE6E7;
+
+  --tv-dark: #0D2C33;
+  --tv-dark-1: #315258;
+  --tv-dark-2: #789296;
+  --tv-dark-3: #DFE9EA;
+
+  --tv-card: #113740;
+  --tv-card-1: #3B6067;
+  --tv-card-2: #819FA4;
+  --tv-card-3: #E2ECEE;
+
+  --tv-primary: #11B6A3;
+  --tv-primary-1: #3CC8B8;
+  --tv-primary-2: #83DED4;
+  --tv-primary-3: #D8F5F1;
+
+  --tv-bright: #27D3C1;
+  --tv-bright-1: #51DCCD;
+  --tv-bright-2: #98EAE1;
+  --tv-bright-3: #DDF9F5;
+
+  --tv-gradient: linear-gradient(90deg, #113740 0%, #11B6A3 100%);
+  --tv-error: #E02424;
+  --tv-error-soft: #FDECEC;
+
+  font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #0D2C33;
+  background-color: #E2ECEE;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  background: #E2ECEE;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  /* safety net: never allow sideways scrolling on narrow phones
+     (clip, unlike hidden, keeps position: sticky working) */
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #11B6A3;
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ===== Inline field errors ===== */
+
+.tv-field-error {
+  display: block;
+  margin: -6px 0 12px;
+  padding-left: 2px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #E02424 !important;
+  animation: tv-error-in 0.22s ease-out;
+}
+
+.tv-invalid,
+.tv-invalid:focus-within {
+  border-color: var(--tv-error) !important;
+  box-shadow: 0 0 0 3px rgba(224, 36, 36, 0.12) !important;
+  animation: tv-shake 0.35s ease;
+}
+
+.tv-invalid-group input {
+  border-color: var(--tv-error) !important;
+  box-shadow: 0 0 0 3px rgba(224, 36, 36, 0.1) !important;
+}
+
+.tv-invalid-group {
+  animation: tv-shake 0.35s ease;
+}
+
+@keyframes tv-error-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tv-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+
+/* ===== Brand Terms & Conditions (collapsible) ===== */
+.tnc {
+  margin-top: 12px;
+  border: 1px solid #DFE9EA;
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.tnc summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0D2C33;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tnc summary::-webkit-details-marker {
+  display: none;
+}
+
+.tnc summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #11B6A3;
+  border-bottom: 2px solid #11B6A3;
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.tnc[open] summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.tnc p {
+  margin: 0;
+  padding: 0 16px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3B6067;
+  white-space: pre-line;
+}
+
+.tnc--details {
+  margin-top: 14px;
+  border-radius: 20px;
+}
+
+/* numbered terms points (same look as "How to redeem") */
+.tnc-points {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.tnc-points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.tnc-points li span {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #D8F5F1;
+  color: #11B6A3;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tnc-points li p {
+  margin: 2px 0 0;
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3B6067;
+}
+
+/* In-app / mobile browsers: 100vh is taller than the visible screen (toolbar),
+   which created an extra scroll + grey strip. Use the real visible height. */
+body,
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@supports (height: 100dvh) {
+  body,
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+/* terms: bullet points instead of numbers (same as the brand info sheet) */
+.tnc-points li span {
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  font-size: 0;
+  background: #11B6A3;
+  box-shadow: 0 0 0 4px #D8F5F1;
+}
+
+.tnc-points li p {
+  margin-top: 0;
+}

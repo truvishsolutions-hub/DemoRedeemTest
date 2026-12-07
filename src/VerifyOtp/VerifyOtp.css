@@ -1,0 +1,107 @@
+/* =========================================================
+   OTP page – boxes + links (layout comes from the shared
+   auth-scene styles in MobEnter/EnterMobile.css)
+========================================================= */
+
+.otp-boxes {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.otp-boxes input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 60px;
+  border: 1.5px solid #DFE9EA;
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: #0D2C33;
+  outline: none;
+  caret-color: #11B6A3;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+
+.otp-boxes input:focus {
+  border-color: #11B6A3;
+  box-shadow: 0 0 0 4px rgba(17, 182, 163, 0.12);
+  transform: translateY(-2px);
+}
+
+.otp-boxes input.is-filled {
+  border-color: #83DED4;
+  background: #EAF9F6;
+  animation: otp-pop 0.22s ease-out;
+}
+
+@keyframes otp-pop {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.as__card .otp-boxes + .tv-field-error {
+  margin-top: -8px;
+}
+
+.otp-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.otp-link {
+  border: none;
+  background: none;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3B6067;
+  cursor: pointer;
+}
+
+.otp-link:hover {
+  color: #0D2C33;
+}
+
+.otp-link--primary {
+  color: #11B6A3;
+  font-weight: 600;
+}
+
+.otp-link--primary:hover {
+  color: #11B6A3;
+}
+
+@media (max-width: 340px) {
+  .otp-boxes {
+    gap: 8px;
+  }
+
+  .otp-boxes input {
+    height: 52px;
+    font-size: 21px;
+  }
+}
+
+/* clearly visible boxes in the project teal */
+.as .otp-boxes input {
+  border: 2px solid #83DED4;
+  background: #F0FBF9;
+  box-shadow: inset 0 1px 2px rgba(8, 31, 36, 0.04);
+}
+
+.as .otp-boxes input:focus {
+  border-color: #11B6A3;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(17, 182, 163, 0.15);
+}
+
+.as .otp-boxes input.is-filled {
+  border-color: #11B6A3;
+  background: #DDF9F5;
+}

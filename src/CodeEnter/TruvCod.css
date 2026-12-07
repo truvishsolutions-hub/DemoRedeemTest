@@ -1,0 +1,1750 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Lato", sans-serif;
+}
+
+/* =========================================================
+   LANDING (code entry)
+   desktop: message | gift art | code card
+   mobile : gift art → headline → code card → features
+========================================================= */
+
+.lp {
+  --ink: #0D2C33;
+  --ink-2: #3B6067;
+  --muted: #6B8588;
+  --line: #DFE9EA;
+  --pri: #11B6A3;
+  --pri-d: #11B6A3;
+  --brt: #27D3C1;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 55% 60% at 45% 45%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 92% 8%, rgba(152, 234, 225, 0.55) 0%, rgba(152, 234, 225, 0) 35%),
+    radial-gradient(circle at 4% 96%, rgba(152, 234, 225, 0.5) 0%, rgba(152, 234, 225, 0) 32%),
+    linear-gradient(160deg, #DDF9F5 0%, #D8F5F1 55%, #DCE6E7 100%);
+}
+
+.lp * {
+  font-family: "Manrope", "Lato", sans-serif;
+}
+
+/* ---------- top bar ---------- */
+
+.lp__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(16px, 5vw, 72px) 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.lp__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp__brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.lp__brand span {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+}
+
+.lp__trusted--top {
+  display: none;
+  align-items: center;
+  gap: 14px;
+}
+
+.lp__trusted--top > span {
+  font-size: 13px;
+  color: var(--muted);
+  padding-right: 14px;
+  border-right: 1px solid var(--line);
+}
+
+.lp__logos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp__logos img {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(13, 44, 51, 0.1);
+}
+
+/* ---------- main ---------- */
+
+.lp__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 16px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* mobile: let the intro's children interleave with the card */
+.lp__intro {
+  display: contents;
+}
+
+.lp__art {
+  order: 1;
+}
+
+.lp__eyebrow {
+  order: 2;
+}
+
+.lp__title {
+  order: 3;
+}
+
+.lp__lead {
+  order: 4;
+}
+
+.lp__card {
+  order: 5;
+}
+
+.lp__features {
+  order: 6;
+}
+
+.lp__eyebrow {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.lp__title {
+  font-family: "Sora", "Manrope", sans-serif !important;
+  text-align: center;
+  font-size: clamp(32px, 9vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-top: 8px;
+}
+
+.lp__title span {
+  display: block;
+  font-family: inherit !important;
+  background: linear-gradient(90deg, var(--pri-d), var(--brt));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp__lead {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 10px auto 18px;
+  max-width: 360px;
+}
+
+/* gift art (the hero image cropped to the gift + faded edges) */
+.lp__art {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: clamp(220px, 34vh, 320px);
+  margin: 0 auto;
+  pointer-events: none;
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  animation: lp-art-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.lp__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 31% 52%;
+  animation: lp-float 5s ease-in-out infinite;
+}
+
+@keyframes lp-art-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* features */
+.lp__features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 22px auto 0;
+  width: 100%;
+  max-width: 440px;
+}
+
+.lp__features li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lp__feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--pri);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px rgba(13, 44, 51, 0.08);
+}
+
+.lp__features strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lp__features small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- code card ---------- */
+
+.lp__card {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 22px 22px;
+  background: #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 24px 60px rgba(13, 44, 51, 0.12), 0 2px 6px rgba(13, 44, 51, 0.04);
+  text-align: center;
+  animation: lp-card-in 0.7s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+}
+
+@keyframes lp-card-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+.lp__card-logo {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.lp__card-logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.lp__card-logo span {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+}
+
+.lp__card-title {
+  font-family: "Sora", "Manrope", sans-serif !important;
+  font-size: clamp(24px, 6.6vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.lp__card-title em {
+  font-family: inherit !important;
+  font-style: normal;
+  color: var(--pri);
+}
+
+.lp__card-sub {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  margin: 8px 0 20px;
+}
+
+.lp__label {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 8px 2px;
+}
+
+.lp__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 58px;
+  border: 2px solid #83DED4;
+  border-radius: 16px;
+  background: #F0FBF9;
+  margin-bottom: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.lp__field:focus-within {
+  border-color: var(--pri);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(17, 182, 163, 0.14);
+}
+
+.lp__field-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 19px;
+  color: var(--pri);
+}
+
+.lp__field input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 46px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lp__field input::placeholder {
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #819FA4;
+}
+
+.lp__card .tv-field-error {
+  margin: -6px 0 12px 4px;
+}
+
+.lp__btn {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(90deg, var(--pri-d) 0%, var(--pri) 45%, var(--brt) 100%);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(17, 182, 163, 0.32);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.lp__btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.lp__btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.lp__btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.lp__btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.lp__btn:hover .lp__btn-arrow {
+  transform: translateX(4px);
+}
+
+.lp__btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: lp-sweep 3.5s 1.2s ease-in-out infinite;
+}
+
+@keyframes lp-sweep {
+  0% { left: -60%; }
+  40%, 100% { left: 130%; }
+}
+
+.btn-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  animation: tc-spin 0.7s linear infinite;
+}
+
+@keyframes tc-spin {
+  to { transform: rotate(360deg); }
+}
+
+.lp__secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+.lp__secure-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #E2ECEE;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.lp__trusted--card {
+  margin-top: 18px;
+}
+
+.lp__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.lp__divider::before,
+.lp__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.lp__trusted--card .lp__logos {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lp__trusted--card .lp__logos img,
+.lp__more {
+  width: clamp(40px, 11vw, 50px);
+  height: clamp(40px, 11vw, 50px);
+  border-radius: 13px;
+  border: 1px solid var(--line);
+}
+
+.lp__more {
+  display: grid;
+  place-items: center;
+  background: #E2ECEE;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* ---------- support footer ---------- */
+
+.tc-footer {
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  color: #6B8588;
+  font-size: 12.5px;
+  position: relative;
+  z-index: 1;
+}
+
+.tc-footer * {
+  font-family: "Manrope", "Lato", sans-serif;
+}
+
+.tc-footer__title {
+  font-weight: 700;
+  color: #3B6067;
+}
+
+.tc-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+}
+
+.tc-footer__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.tc-footer__item svg {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.tc-footer__dot {
+  opacity: 0.5;
+}
+
+/* =========================================================
+   TABLET (768 – 1099): message + art left, card right
+========================================================= */
+@media (min-width: 768px) {
+  .lp__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+    grid-template-areas:
+      "intro card"
+      "art   card";
+    align-items: center;
+    column-gap: 40px;
+    padding: 12px clamp(24px, 5vw, 72px) 24px;
+  }
+
+  .lp__intro {
+    display: block;
+    grid-area: intro;
+  }
+
+  .lp__art {
+    grid-area: art;
+    max-width: 480px;
+    height: 300px;
+  }
+
+  .lp__card {
+    grid-area: card;
+    margin: 0;
+    padding: 34px 30px 26px;
+  }
+
+  .lp__card-logo {
+    display: flex;
+  }
+
+  .lp__eyebrow,
+  .lp__title,
+  .lp__lead {
+    text-align: left;
+  }
+
+  .lp__lead {
+    margin-left: 0;
+  }
+
+  .lp__features {
+    margin: 22px 0 0;
+  }
+}
+
+/* =========================================================
+   DESKTOP (1100+): message | gift art | card
+========================================================= */
+@media (min-width: 1100px) {
+  .lp__top {
+    padding-top: 28px;
+  }
+
+  .lp__trusted--top {
+    display: flex;
+  }
+
+  .lp__main {
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 1.1fr) 440px;
+    grid-template-areas: "intro art card";
+    column-gap: 24px;
+  }
+
+  .lp__art {
+    max-width: none;
+    height: min(64vh, 560px);
+    -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%);
+    mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%);
+  }
+
+  .lp__art img {
+    object-position: 31% 60%;
+  }
+
+  .lp__title {
+    font-size: clamp(44px, 4.4vw, 62px);
+  }
+
+  .lp__lead {
+    font-size: 18px;
+    max-width: 400px;
+  }
+
+  .lp__features {
+    margin-top: 34px;
+    gap: 18px;
+  }
+
+  .lp__features li .lp__feature-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 22px;
+  }
+
+  .lp__card {
+    padding: 36px 32px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp__art,
+  .lp__art img,
+  .lp__card,
+  .lp__btn::after {
+    animation: none;
+  }
+}
+
+/* keep "Your rewards" on one line on wide screens (like the design) */
+@media (min-width: 1100px) {
+  .lp__title {
+    font-size: clamp(38px, 3.7vw, 58px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .lp__title {
+    white-space: nowrap;
+  }
+}
+
+/* =========================================================
+   MOBILE: no marketing text — just the gift art and the card
+========================================================= */
+@media (max-width: 767px) {
+  .lp__eyebrow,
+  .lp__title,
+  .lp__lead,
+  .lp__features,
+  .lp__card-sub {
+    display: none;
+  }
+
+  .lp__art {
+    height: clamp(240px, 40vh, 360px);
+    max-width: 460px;
+    margin-bottom: -18px;
+  }
+
+  .lp__card {
+    position: relative;
+    z-index: 2;
+    padding: 26px 20px 22px;
+  }
+
+  .lp__card-title {
+    margin-bottom: 18px;
+  }
+}
+
+/* =========================================================
+   DESKTOP polish
+========================================================= */
+@media (min-width: 1100px) {
+  /* soft decorative shapes in the background */
+  .lp::before,
+  .lp::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .lp::before {
+    width: 46vw;
+    height: 46vw;
+    right: -12vw;
+    top: -14vw;
+    background: radial-gradient(circle, rgba(152, 234, 225, 0.45) 0%, rgba(152, 234, 225, 0) 65%);
+  }
+
+  .lp::after {
+    width: 34vw;
+    height: 34vw;
+    left: -10vw;
+    bottom: -12vw;
+    border: 1px solid rgba(17, 182, 163, 0.12);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 70%);
+  }
+
+  .lp__main {
+    align-items: center;
+    padding-top: 0;
+  }
+
+  /* glow halo + floor shadow behind the gift */
+  .lp__art {
+    height: min(70vh, 620px);
+    transform: translateX(-2%);
+  }
+
+  .lp__art::before {
+    content: "";
+    position: absolute;
+    inset: 12% 14%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(152, 234, 225, 0.5) 45%, rgba(152, 234, 225, 0) 72%);
+    z-index: -1;
+    animation: lp-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes lp-glow {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .lp__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(17, 182, 163, 0.18);
+    color: var(--pri-d);
+    letter-spacing: 0.2em;
+  }
+
+  .lp__eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brt);
+    box-shadow: 0 0 0 4px rgba(39, 211, 193, 0.18);
+  }
+
+  .lp__title {
+    margin-top: 18px;
+    font-size: clamp(42px, 4vw, 64px);
+  }
+
+  .lp__lead {
+    margin-top: 16px;
+  }
+
+  /* features as glass cards */
+  .lp__features {
+    gap: 12px;
+    max-width: 380px;
+  }
+
+  .lp__features li {
+    padding: 12px 16px 12px 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 10px 26px rgba(13, 44, 51, 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .lp__features li:hover {
+    transform: translateX(4px);
+    box-shadow: 0 14px 30px rgba(13, 44, 51, 0.1);
+  }
+
+  .lp__features li .lp__feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #D8F5F1, #ffffff);
+  }
+
+  /* card: gradient border + lift */
+  .lp__card {
+    position: relative;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box,
+      linear-gradient(160deg, rgba(39, 211, 193, 0.55), rgba(255, 255, 255, 0.9) 40%, rgba(229, 181, 103, 0.45)) border-box;
+    box-shadow: 0 30px 70px rgba(13, 44, 51, 0.14), 0 2px 6px rgba(13, 44, 51, 0.04);
+  }
+
+  .lp__card-logo img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* =========================================================
+   MOBILE DESIGN v2: headline left + gift right, card, stats, logos
+========================================================= */
+.lp__mhero,
+.lp__mstats,
+.lp__trusted--mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .lp__art {
+    --h: clamp(330px, 50vh, 430px);
+    order: 1;
+    position: relative;
+    width: calc(100% + 32px);
+    max-width: none;
+    margin: -64px -16px -34px;
+    height: var(--h);
+    overflow: hidden;
+    -webkit-mask: linear-gradient(180deg, #000 78%, transparent 100%);
+    mask: linear-gradient(180deg, #000 78%, transparent 100%);
+  }
+
+  /* gift sits on the right; the art's own mint backdrop fills the left */
+  .lp__art img {
+    position: absolute;
+    top: 4%;
+    left: calc(74% - var(--h) * 0.555);
+    width: auto;
+    max-width: none;
+    height: 100%;
+    object-fit: initial;
+    -webkit-mask: linear-gradient(90deg, transparent 0, #000 22%);
+    mask: linear-gradient(90deg, transparent 0, #000 22%);
+  }
+
+  .lp__mhero {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    left: 18px;
+    top: 84px;
+    width: 56%;
+  }
+
+  .lp__mhero h1 {
+    font-family: "Sora", "Manrope", sans-serif !important;
+    font-size: clamp(30px, 9.4vw, 42px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: #0D2C33;
+  }
+
+  .lp__mhero h1 span {
+    display: block;
+    font-family: inherit !important;
+    font-size: 1.22em;
+    background: linear-gradient(90deg, #11B6A3, #27D3C1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lp__mhero p {
+    margin-top: 10px;
+    font-size: clamp(13.5px, 3.8vw, 15.5px);
+    line-height: 1.4;
+    color: #3B6067;
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+  }
+
+  .lp__card {
+    padding: 22px 20px 18px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .lp__card-title,
+  .lp__card .lp__trusted--card {
+    display: none;
+  }
+
+  /* stats row */
+  .lp__mstats {
+    order: 6;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 18px auto 0;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .lp__mstats > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px 6px;
+  }
+
+  .lp__mstats > div + div {
+    border-left: 1px solid #DFE9EA;
+  }
+
+  .lp__mstat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #D8F5F1;
+    color: #11B6A3;
+    font-size: 17px;
+  }
+
+  .lp__mstats strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0D2C33;
+    line-height: 1.15;
+  }
+
+  .lp__mstats small {
+    font-size: 12px;
+    color: #3B6067;
+  }
+
+  .lp__trusted--mobile {
+    order: 7;
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    margin: 18px auto 0;
+  }
+
+  .lp__trusted--mobile .lp__logos {
+    justify-content: space-between;
+  }
+
+  .lp__trusted--mobile .lp__logos img,
+  .lp__trusted--mobile .lp__more {
+    width: clamp(42px, 12.5vw, 54px);
+    height: clamp(42px, 12.5vw, 54px);
+    border-radius: 14px;
+    border: 1px solid #DFE9EA;
+  }
+}
+
+@media (max-width: 360px) {
+  .lp__mstat-icon {
+    display: none;
+  }
+}
+
+/* =========================================================
+   DESKTOP: bigger gift art
+========================================================= */
+@media (min-width: 1100px) {
+  .lp__main {
+    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.45fr) 430px;
+    column-gap: 8px;
+  }
+
+  .lp__art {
+    height: min(80vh, 720px);
+    transform: translateX(-3%) scale(1.06);
+  }
+}
+
+@media (min-width: 1100px) {
+  .lp__intro {
+    position: relative;
+    z-index: 2;
+  }
+
+  .lp__art {
+    transform: translateX(2%) scale(1.04);
+  }
+}
+
+/* =========================================================
+   MOBILE: fill the whole screen height
+   art grows with the screen → card lands just below centre,
+   stats / logos / footer spread evenly to the bottom.
+========================================================= */
+@media (max-width: 767px) {
+  .lp {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .lp__main {
+    flex: 1;
+    padding-bottom: clamp(12px, 2.5vh, 28px);
+  }
+
+  .lp__art {
+    --h: clamp(300px, calc(100dvh - 400px), 600px);
+  }
+
+  .lp__mhero {
+    top: clamp(70px, 11dvh, 120px);
+  }
+
+  .lp__mhero h1 {
+    font-size: clamp(30px, min(9.4vw, 5.2dvh), 50px);
+  }
+
+  .lp__card {
+    padding: clamp(20px, 3dvh, 30px) 20px clamp(16px, 2.4dvh, 24px);
+  }
+
+  .lp__field,
+  .lp__btn {
+    height: clamp(54px, 7dvh, 64px);
+  }
+
+  .lp__mstats {
+    margin-top: clamp(14px, 3.2dvh, 34px);
+  }
+
+  .lp__trusted--mobile {
+    margin-top: clamp(14px, 3.2dvh, 34px);
+  }
+
+  .tc-footer {
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .lp__art {
+    --h: clamp(280px, calc(100dvh - 470px), 580px);
+  }
+
+  .lp__mstats small,
+  .lp__mstats strong {
+    white-space: nowrap;
+  }
+
+  .lp__mstats > div {
+    gap: 6px;
+    padding: 4px 4px;
+  }
+}
+
+@media (max-width: 400px) {
+  .lp__mstat-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   MOBILE DESIGN v3: centred brand + gift, big card with heading
+========================================================= */
+.lp__mbrand,
+.lp__mhead {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .lp__top,
+  .lp__mhero,
+  .lp__mstats,
+  .lp__trusted--mobile,
+  .lp__card-title,
+  .lp__card-sub,
+  .lp__card-logo {
+    display: none !important;
+  }
+
+  .lp__main {
+    padding-top: 0;
+  }
+
+  /* gift centred, full-bleed, fading into the card */
+  .lp__art {
+    --h: clamp(300px, calc(100dvh - 520px), 520px);
+    margin: 0 -16px calc(var(--h) * -0.12);
+  }
+
+  .lp__art img {
+    top: 12%;
+    left: calc(50% - var(--h) * 0.555);
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .lp__mbrand {
+    position: absolute;
+    z-index: 2;
+    top: clamp(14px, 3dvh, 28px);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .lp__mbrand img {
+    width: clamp(46px, 13vw, 62px);
+    height: auto;
+    max-width: none;
+    filter: drop-shadow(0 6px 14px rgba(13, 44, 51, 0.18));
+  }
+
+  .lp__mbrand strong {
+    margin-top: 6px;
+    font-size: clamp(16px, 4.8vw, 20px);
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    color: #0D2C33;
+  }
+
+  .lp__mbrand span {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #3B6067;
+  }
+
+  /* the big card */
+  .lp__card {
+    text-align: left;
+    padding: clamp(22px, 3.4dvh, 32px) clamp(18px, 5.5vw, 26px) clamp(18px, 2.6dvh, 26px);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 -10px 40px rgba(13, 44, 51, 0.08), 0 26px 60px rgba(13, 44, 51, 0.12);
+  }
+
+  .lp__mhead {
+    display: block;
+    margin-bottom: clamp(16px, 2.6dvh, 24px);
+  }
+
+  .lp__maccent {
+    display: block;
+    width: 52px;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #11B6A3, #27D3C1);
+    margin-bottom: clamp(14px, 2.2dvh, 20px);
+  }
+
+  .lp__mhead h2 {
+    font-family: "Sora", "Manrope", sans-serif !important;
+    font-size: clamp(28px, 8.4vw, 38px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #0D2C33;
+  }
+
+  .lp__mhead h2 span {
+    display: block;
+    font-family: inherit !important;
+    color: #11B6A3;
+  }
+
+  .lp__mhead p {
+    margin-top: 12px;
+    font-size: clamp(14.5px, 4vw, 17px);
+    line-height: 1.45;
+    color: #6B8588;
+  }
+
+  .lp__label {
+    font-size: 15px;
+  }
+
+  .lp__secure {
+    margin-top: clamp(14px, 2.2dvh, 20px);
+  }
+
+  .lp__card .lp__trusted--card {
+    display: block !important;
+    margin-top: clamp(16px, 2.6dvh, 24px);
+  }
+
+  .lp__card .lp__trusted--card .lp__logos {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .lp__card .lp__trusted--card .lp__logos img,
+  .lp__card .lp__trusted--card .lp__more {
+    width: clamp(38px, 11.5vw, 52px);
+    height: clamp(38px, 11.5vw, 52px);
+  }
+}
+
+@media (max-width: 767px) {
+  /* logo must not inherit the art-image positioning */
+  .lp__art .lp__mbrand img {
+    position: static;
+    height: auto;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  /* art always covers the full width (no visible edges) */
+  .lp__art > img {
+    top: 6%;
+    left: min(0px, calc(50% - var(--h) * 0.555));
+    min-width: 100%;
+  }
+
+  .lp__art {
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 12%, #000 74%, transparent 100%);
+    mask: linear-gradient(180deg, transparent 0, #000 12%, #000 74%, transparent 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  /* brand on top, gift below it (no overlap) */
+  .lp__art {
+    --h: clamp(250px, calc(100dvh - 560px), 440px);
+    --brand: clamp(112px, 15dvh, 140px);
+    height: calc(var(--h) + var(--brand));
+    margin-bottom: calc(var(--h) * -0.16);
+    -webkit-mask: linear-gradient(180deg, #000 0, #000 80%, transparent 100%);
+    mask: linear-gradient(180deg, #000 0, #000 80%, transparent 100%);
+  }
+
+  .lp__art > img {
+    top: calc(var(--brand) - var(--h) * 0.08);
+    height: var(--h);
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 22%);
+    mask: linear-gradient(180deg, transparent 0, #000 22%);
+  }
+
+  .lp__mbrand {
+    top: clamp(12px, 2.4dvh, 24px);
+  }
+}
+
+/* =========================================================
+   ONE-SCREEN FIT (no scrolling) – code, phone & OTP pages
+   everything scales with the viewport height
+========================================================= */
+.lp {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.lp__main {
+  min-height: 0;
+}
+
+.tc-footer {
+  flex-shrink: 0;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px !important;
+  padding: clamp(4px, 1.2vh, 12px) 16px calc(clamp(6px, 1.4vh, 14px) + env(safe-area-inset-bottom)) !important;
+  font-size: 12px;
+}
+
+/* ---------- desktop / tablet: tighter spacing only, original sizes ---------- */
+@media (min-width: 768px) {
+  .lp__top {
+    padding-top: clamp(14px, 2.4vh, 28px) !important;
+    padding-bottom: 0 !important;
+  }
+
+  .lp__main {
+    flex: 1;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    align-items: center;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 767px) {
+  .lp__main {
+    flex: 1;
+    justify-content: flex-end;
+    padding-bottom: 0 !important;
+  }
+
+  .lp__art {
+    --h: clamp(130px, calc(100dvh - 590px), 380px) !important;
+    --brand: clamp(86px, 13dvh, 130px) !important;
+    flex-shrink: 1;
+  }
+
+  .lp__mbrand {
+    top: clamp(6px, 1.6dvh, 22px) !important;
+  }
+
+  .lp__mbrand img {
+    width: clamp(38px, 6.4dvh, 60px) !important;
+  }
+
+  .lp__card {
+    padding: clamp(16px, 2.6dvh, 30px) clamp(16px, 5vw, 26px) clamp(14px, 2.2dvh, 24px) !important;
+  }
+
+  .lp__mhead {
+    margin-bottom: clamp(10px, 1.8dvh, 22px) !important;
+  }
+
+  .lp__maccent {
+    margin-bottom: clamp(8px, 1.4dvh, 18px) !important;
+  }
+
+  .lp__mhead h2 {
+    font-size: clamp(24px, min(8vw, 4.4dvh), 38px) !important;
+  }
+
+  .lp__mhead p {
+    margin-top: clamp(6px, 1dvh, 12px) !important;
+    font-size: clamp(13.5px, min(3.8vw, 2.1dvh), 17px) !important;
+  }
+
+  .lp__field,
+  .lp__btn,
+  .ap-field,
+  .ap-btn {
+    height: clamp(48px, 6.6dvh, 62px) !important;
+  }
+
+  .ap-otp input {
+    height: clamp(50px, 7dvh, 66px) !important;
+  }
+
+  .lp__secure {
+    margin-top: clamp(8px, 1.4dvh, 18px) !important;
+  }
+
+  .lp__card .lp__trusted--card {
+    margin-top: clamp(10px, 1.8dvh, 22px) !important;
+  }
+
+  .lp__card .lp__trusted--card .lp__logos img,
+  .lp__card .lp__trusted--card .lp__more {
+    width: clamp(34px, min(11vw, 5.6dvh), 52px) !important;
+    height: clamp(34px, min(11vw, 5.6dvh), 52px) !important;
+  }
+}
+
+/* short phones: the brand logos row goes, everything else stays */
+@media (max-width: 767px) and (max-height: 700px) {
+  .lp__card .lp__trusted--card {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .lp__mbrand span {
+    display: none;
+  }
+}
+
+/* decorative background circles must not create an inner scrollbar */
+.lp {
+  overflow: clip;
+}
+
+/* ---------- phones: page always fits exactly one screen ---------- */
+@media (max-width: 767px) {
+  .lp__art {
+    --h: clamp(110px, calc(100dvh - 625px), 380px) !important;
+  }
+
+  /* OTP step has an extra links row → a little less art */
+  .lp:has(.ap-otp) .lp__art {
+    --h: clamp(100px, calc(100dvh - 665px), 360px) !important;
+  }
+}
+
+/* ---------- phones v2: keep the gift art big, drop the brand-logo row instead ---------- */
+@media (max-width: 767px) {
+  .lp__art {
+    --brand: clamp(108px, 15dvh, 140px) !important;
+    --h: clamp(150px, calc(100dvh - 520px), 400px) !important;
+  }
+
+  .lp:has(.ap-otp) .lp__art {
+    --h: clamp(140px, calc(100dvh - 565px), 380px) !important;
+  }
+
+  .lp__mbrand span {
+    display: block !important;
+  }
+}
+
+/* logos row only on tall phones where there is room for it */
+@media (max-width: 767px) and (max-height: 880px) {
+  .lp__card .lp__trusted--card {
+    display: none !important;
+  }
+}
+
+/* very short phones: tagline goes so the gift keeps its space */
+@media (max-width: 767px) and (max-height: 700px) {
+  .lp__mbrand span {
+    display: none !important;
+  }
+
+  .lp__art {
+    --brand: clamp(86px, 13dvh, 110px) !important;
+  }
+}
+
+/* tall phones show the logos row → give the art a little less */
+@media (max-width: 767px) and (min-height: 881px) {
+  .lp__art {
+    --h: clamp(150px, calc(100dvh - 630px), 380px) !important;
+  }
+
+  .lp:has(.ap-otp) .lp__art {
+    --h: clamp(140px, calc(100dvh - 675px), 360px) !important;
+  }
+}
+
+@media (max-width: 767px) and (min-height: 881px) {
+  .lp__art {
+    --h: clamp(150px, calc(100dvh - 660px), 380px) !important;
+  }
+
+  .lp:has(.ap-otp) .lp__art {
+    --h: clamp(140px, calc(100dvh - 705px), 360px) !important;
+  }
+}
+
+/* =========================================================
+   PHONES – content-driven layout (works with any text size)
+   brand (in flow) → gift art fills whatever space is left → card → footer
+========================================================= */
+@media (max-width: 767px) {
+  .lp {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lp__main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 6px !important;
+  }
+
+  .lp__art {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 -16px -22px !important;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(180deg, #000 82%, transparent 100%) !important;
+    mask: linear-gradient(180deg, #000 82%, transparent 100%) !important;
+  }
+
+  .lp__mbrand {
+    position: static !important;
+    flex: none;
+    padding: clamp(10px, 2.4dvh, 24px) 16px 6px;
+  }
+
+  .lp__art > img {
+    position: static !important;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    object-fit: cover !important;
+    object-position: 31% 62% !important;
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 18%) !important;
+    mask: linear-gradient(180deg, transparent 0, #000 18%) !important;
+  }
+
+  .lp__card {
+    flex: none;
+  }
+
+  .tc-footer {
+    flex: none;
+  }
+
+  /* not enough height for the art + tagline → tagline goes first */
+  .lp__mbrand span {
+    display: block !important;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 720px) {
+  .lp__mbrand span {
+    display: none !important;
+  }
+}
+
+/* keep the phone from inflating text on its own */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 767px) {
+  .lp__mbrand {
+    order: -1;
+  }
+}
+
+/* "Rewards for a brighter you" always shows under TRUVISH on every phone */
+@media (max-width: 767px) {
+  .lp .lp__mbrand span {
+    display: block !important;
+  }
+}
+
+/* ===== "How to redeem" steps (replaces the brand logos in the card) ===== */
+.lp__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  counter-reset: none;
+}
+
+.lp__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+/* dashed connector between the step icons */
+.lp__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 30px);
+  right: calc(-50% + 26px);
+  border-top: 2px dashed #B9DCD8;
+}
+
+.lp__step.is-done:not(:last-child)::after {
+  border-top-style: solid;
+  border-color: #11B6A3;
+}
+
+.lp__step-icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #3B6067;
+  background: #F1F7F7;
+  border: 1px solid #DFE9EA;
+  margin-bottom: 8px;
+  transition: transform 0.25s ease;
+}
+
+.lp__step-icon em {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: #819FA4;
+  border: 2px solid #fff;
+}
+
+.lp__step.is-active .lp__step-icon {
+  color: #fff;
+  background: linear-gradient(135deg, #11B6A3, #27D3C1);
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(17, 182, 163, 0.32);
+  transform: translateY(-2px);
+}
+
+.lp__step.is-active .lp__step-icon em {
+  background: #0D2C33;
+}
+
+.lp__step.is-done .lp__step-icon {
+  color: #11B6A3;
+  background: #D8F5F1;
+  border-color: #83DED4;
+}
+
+.lp__step.is-done .lp__step-icon em {
+  background: #11B6A3;
+}
+
+.lp__step strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0D2C33;
+}
+
+.lp__step small {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: #6B8588;
+}
+
+.lp__step:not(.is-active):not(.is-done) strong {
+  color: #3B6067;
+}
+
+@media (max-width: 767px) {
+  .lp__step-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .lp__step:not(:last-child)::after {
+    top: 20px;
+    left: calc(50% + 27px);
+    right: calc(-50% + 23px);
+  }
+
+  .lp__step strong {
+    font-size: 12px;
+  }
+
+  .lp__step small {
+    display: none;
+  }
+}
+
+/* ===== "Already a user? Sign in with mobile" (code page, in place of the secure line) ===== */
+.lp__signin {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lp__signin b {
+  font-weight: 800;
+  color: #11B6A3;
+}
+
+.lp__signin .lp__signin-icon {
+  background: #D8F5F1;
+  color: #11B6A3;
+  font-size: 15px;
+}
+
+.lp__signin-arrow {
+  color: #11B6A3;
+  font-weight: 800;
+  transition: transform 0.2s ease;
+}
+
+.lp__signin:hover .lp__signin-arrow,
+.lp__signin:focus-visible .lp__signin-arrow {
+  transform: translateX(3px);
+}
+
+.lp__signin:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

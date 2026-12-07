@@ -1,0 +1,848 @@
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.history-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #E2ECEE;
+  font-family: "Poppins", sans-serif;
+  color: #0D2C33;
+  box-sizing: border-box;
+}
+
+.history-page *,
+.history-page *::before,
+.history-page *::after {
+  box-sizing: border-box;
+}
+
+.history-page button {
+  font-family: inherit;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.history-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #E2ECEE;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 8px;
+}
+
+.history-back-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #113740;
+  font-size: 26px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.history-back-btn:hover {
+  background: #d4e3e6;
+}
+
+.history-back-btn:active {
+  transform: scale(0.95);
+}
+
+.history-header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #113740;
+}
+
+/* =========================================
+   CODE | VOUCHER TABS
+========================================= */
+
+.history-page-tabs {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 32px);
+  max-width: 880px;
+  margin: 14px auto 18px;
+  padding: 5px;
+  gap: 8px;
+  background: #d4e3e6;
+  border-radius: 14px;
+}
+
+.history-page-tab {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #53636b;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-page-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.history-page-tab span {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: rgba(14, 74, 99, 0.1);
+  color: inherit;
+  font-size: 11px;
+}
+
+.history-page-tab.active {
+  background: #0e4a63;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(14, 74, 99, 0.18);
+}
+
+.history-page-tab.active span {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================
+   HISTORY CONTENT
+========================================= */
+
+.history-content {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 8px 24px 40px;
+}
+
+.history-group {
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.history-date {
+  margin: 0 0 12px 4px;
+  color: #536f78;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.history-empty-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 22px;
+  text-align: center;
+  color: #113740;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  font-size: 14px;
+}
+
+/* =========================================
+   CODE HISTORY CARD
+========================================= */
+
+.history-code-record {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 22px 18px 17px;
+  border: 1px solid #e0eaed;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.history-code-record:hover {
+  box-shadow: 0 12px 28px rgba(14, 74, 99, 0.1);
+}
+
+/* =========================================
+   CODE HEADING AND CODE NUMBER
+========================================= */
+
+.history-code-record-heading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.history-record-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #68818d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  line-height: 1.4;
+}
+
+.history-code-number {
+  margin: 0 0 10px;
+  color: #0e4a63;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.history-code-type {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 13px;
+  border-radius: 20px;
+  background: #e8f4f5;
+  color: #3b6067;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   CENTER STATUS
+========================================= */
+
+.history-code-status-center {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 21px 0;
+}
+
+.history-code-status-badge {
+  min-width: 120px;
+  min-height: 36px;
+  padding: 8px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* REDEEMED - RED */
+
+.history-code-status-badge.redeemed {
+  background: #dc3545;
+  color: #ffffff;
+}
+
+/* PARTIAL - ORANGE */
+
+.history-code-status-badge.partial {
+  background: #f28c28;
+  color: #ffffff;
+}
+
+/* ACTIVE / ISSUED - GREEN */
+
+.history-code-status-badge.active {
+  background: #198754;
+  color: #ffffff;
+}
+
+/* EXPIRED - GREY */
+
+.history-code-status-badge.expired {
+  background: #6c757d;
+  color: #ffffff;
+}
+
+/* OTHER STATUS */
+
+.history-code-status-badge.default {
+  background: #e2ecee;
+  color: #0e4a63;
+}
+
+/* =========================================
+   VIEW DETAILS - LAST LINE
+========================================= */
+
+.history-code-record-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #edf1f2;
+  padding-top: 14px;
+}
+
+.history-code-record .view-details-btn {
+  min-width: 145px;
+  min-height: 40px;
+  border: none;
+  outline: none;
+  background: #E2ECEE;
+  color: #113740;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.history-code-record .view-details-btn:hover {
+  background: #0e4a63;
+  color: #ffffff;
+}
+
+.history-code-record .view-details-btn:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   VOUCHER HISTORY CARD
+========================================= */
+
+.history-card {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 17px;
+  border: 1px solid #e0eaed;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.055);
+  transition: box-shadow 0.2s ease;
+}
+
+.history-card:hover {
+  box-shadow: 0 12px 26px rgba(14, 74, 99, 0.1);
+}
+
+.history-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.history-left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+}
+
+.history-brand-logo-wrap {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #f0f6f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.history-brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+}
+
+.history-brand-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d8eef0;
+  color: #0e4a63;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.history-info {
+  min-width: 0;
+}
+
+.history-info h3 {
+  margin: 0 0 5px;
+  color: #0e4a63;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.history-info p {
+  margin: 4px 0;
+  color: #68818d;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.history-info p span {
+  color: #113740;
+  font-weight: 700;
+}
+
+.history-card .view-details-btn {
+  flex-shrink: 0;
+  border: none;
+  background: #e2ecee;
+  color: #113740;
+  border-radius: 999px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-card .view-details-btn:hover {
+  background: #0e4a63;
+  color: #ffffff;
+}
+
+.history-code-row {
+  width: 100%;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #edf1f2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-code {
+  min-width: 0;
+  color: #536f78;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.history-status {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #e8f4f5;
+  color: #0e4a63;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* =========================================
+   POPUP / MODAL COMMON STYLES
+========================================= */
+
+.history-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 31, 36, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 2000;
+}
+
+.history-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.history-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #E2ECEE;
+}
+
+.history-modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #113740;
+}
+
+.history-modal-close {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  background: #E2ECEE;
+  color: #113740;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-modal-body {
+  padding: 18px 20px 20px;
+}
+
+.history-detail-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #E2ECEE;
+}
+
+.history-detail-row span {
+  color: #3B6067;
+  font-size: 14px;
+}
+
+.history-detail-row strong {
+  color: #0D2C33;
+  font-size: 15px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CODE BRAND CHIPS
+========================================= */
+
+.history-code-brand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.history-code-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #d8eef0;
+  color: #0e4a63;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .history-header h1 {
+    font-size: 23px;
+  }
+
+  .history-page-tabs {
+    width: calc(100% - 32px);
+    margin-top: 12px;
+    margin-bottom: 15px;
+  }
+
+  .history-content {
+    padding: 8px 16px 30px;
+  }
+
+  .history-code-record {
+    padding: 19px 15px 16px;
+    border-radius: 18px;
+  }
+
+  .history-code-number {
+    font-size: 20px;
+  }
+
+  .history-code-status-center {
+    margin: 18px 0;
+  }
+
+  .history-code-record .view-details-btn {
+    font-size: 13px;
+    padding: 10px 19px;
+  }
+
+  .history-card {
+    padding: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .history-header {
+    padding: 16px 14px 8px;
+    gap: 9px;
+  }
+
+  .history-back-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .history-header h1 {
+    font-size: 21px;
+  }
+
+  .history-page-tabs {
+    width: calc(100% - 24px);
+    margin: 10px auto 14px;
+    padding: 4px;
+    gap: 5px;
+  }
+
+  .history-page-tab {
+    min-height: 42px;
+    padding: 8px 6px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .history-page-tab span {
+    min-width: 19px;
+    height: 19px;
+    font-size: 10px;
+  }
+
+  .history-content {
+    padding: 8px 12px 25px;
+  }
+
+  .history-group {
+    margin-bottom: 17px;
+  }
+
+  .history-date {
+    font-size: 12px;
+    margin-bottom: 9px;
+  }
+
+  .history-code-record {
+    padding: 17px 13px 14px;
+    border-radius: 16px;
+  }
+
+  .history-record-eyebrow {
+    font-size: 10px;
+    margin-bottom: 7px;
+  }
+
+  .history-code-number {
+    font-size: 18px;
+    letter-spacing: 0.7px;
+  }
+
+  .history-code-type {
+    padding: 5px 11px;
+    font-size: 9px;
+  }
+
+  .history-code-status-center {
+    margin: 16px 0;
+  }
+
+  .history-code-status-badge {
+    min-width: 110px;
+    min-height: 34px;
+    padding: 7px 16px;
+    font-size: 12px;
+  }
+
+  .history-code-record-footer {
+    padding-top: 12px;
+  }
+
+  .history-code-record .view-details-btn {
+    min-width: 130px;
+    min-height: 38px;
+    font-size: 13px;
+    padding: 9px 18px;
+  }
+
+  /* Voucher card mobile */
+
+  .history-card {
+    padding: 13px;
+    border-radius: 16px;
+  }
+
+  .history-card-top {
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .history-left {
+    gap: 10px;
+  }
+
+  .history-brand-logo-wrap {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+  }
+
+  .history-brand-fallback {
+    font-size: 19px;
+  }
+
+  .history-info h3 {
+    font-size: 14px;
+  }
+
+  .history-info p {
+    font-size: 11px;
+  }
+
+  .history-card .view-details-btn {
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .history-code-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .history-code {
+    font-size: 11px;
+  }
+
+  .history-status {
+    font-size: 10px;
+  }
+
+  /* Popup mobile */
+
+  .history-modal-overlay {
+    padding: 10px;
+  }
+
+  .history-modal {
+    max-height: 88vh;
+    border-radius: 18px;
+  }
+
+  .history-modal-header {
+    padding: 15px 16px;
+  }
+
+  .history-modal-header h2 {
+    font-size: 19px;
+  }
+
+  .history-modal-body {
+    padding: 15px 16px;
+  }
+
+  .history-detail-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .history-detail-row span {
+    font-size: 12px;
+  }
+
+  .history-detail-row strong {
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .history-code-brand-chip {
+    font-size: 12px;
+    padding: 6px 11px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .history-header h1 {
+    font-size: 19px;
+  }
+
+  .history-code-number {
+    font-size: 16px;
+    letter-spacing: 0.4px;
+  }
+
+  .history-code-record {
+    padding: 15px 11px 13px;
+  }
+
+  .history-page-tab {
+    font-size: 11px;
+  }
+
+  .history-card-top {
+    flex-wrap: wrap;
+  }
+
+  .history-card .view-details-btn {
+    margin-left: auto;
+  }
+}

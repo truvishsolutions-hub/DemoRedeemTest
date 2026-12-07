@@ -1,0 +1,605 @@
+/* =========================================================
+   GIFT BOX – pure CSS animated gift
+   phases: idle → charging → open
+========================================================= */
+
+.gb {
+  --gb-box: #11B6A3;
+  --gb-box-light: #3CC8B8;
+  --gb-box-dark: #113740;
+  --gb-ribbon: #DDF9F5;
+  --gb-ribbon-dark: #83DED4;
+
+  position: relative;
+  width: min(240px, 100%);
+  height: 240px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gb[role="button"] {
+  cursor: pointer;
+  outline: none;
+}
+
+.gb[role="button"]:focus-visible .gb__body {
+  box-shadow: 0 0 0 4px rgba(17, 182, 163, 0.35);
+}
+
+/* ---------- Glow rays ---------- */
+
+.gb__glow {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+      from 0deg,
+      rgba(152, 234, 225, 0.45) 0deg 9deg,
+      transparent 9deg 24deg
+    ),
+    radial-gradient(circle, rgba(221, 249, 245, 0.95) 0%, rgba(81, 220, 205, 0.4) 30%, transparent 62%);
+  -webkit-mask: radial-gradient(circle, #000 22%, transparent 70%);
+  mask: radial-gradient(circle, #000 22%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.3);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gb--charging .gb__glow {
+  animation: gb-glow-charge 0.65s ease-in forwards;
+}
+
+.gb--open .gb__glow {
+  opacity: 0.5;
+  transform: scale(0.6);
+  animation: gb-glow-in 0.5s ease-out forwards,
+    gb-spin 12s linear infinite;
+}
+
+/* ---------- Light beams ---------- */
+
+.gb__beams {
+  position: absolute;
+  left: 50%;
+  bottom: 118px;
+  width: 0;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gb__beams span {
+  position: absolute;
+  left: -14px;
+  bottom: 0;
+  width: 28px;
+  height: 230px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(to top, rgba(221, 249, 245, 0.95), rgba(221, 249, 245, 0));
+  transform-origin: 50% 100%;
+  transform: rotate(var(--a)) scaleY(0);
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.gb--open .gb__beams span {
+  animation: gb-beam 1.6s var(--d) ease-out forwards;
+}
+
+/* ---------- Sparkles ---------- */
+
+.gb__sparkles {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gb__sparkles span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  background: var(--gb-ribbon);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  transform: scale(0);
+  animation: gb-twinkle 1.6s var(--d) ease-in-out infinite;
+}
+
+.gb__sparkles span:nth-child(even) {
+  background: #ffffff;
+  filter: drop-shadow(0 0 4px rgba(17, 182, 163, 0.8));
+}
+
+.gb--charging .gb__sparkles span {
+  animation-duration: 0.5s;
+}
+
+/* ---------- Coupon (rises out of the box) ---------- */
+
+.gb__coupon {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  width: 204px;
+  height: 118px;
+  margin-left: -102px;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(40px) scale(0.5) rotate(-6deg);
+}
+
+.gb--open .gb__coupon {
+  animation: gb-rise 0.95s 0.28s cubic-bezier(0.18, 0.9, 0.28, 1.3) forwards,
+    gb-float 3s 1.3s ease-in-out infinite;
+}
+
+.gb__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gb__shine::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-20deg);
+}
+
+.gb--open .gb__shine::before {
+  animation: gb-shine 2.8s 1.1s ease-in-out infinite;
+}
+
+/* ---------- Box ---------- */
+
+.gb__box {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 176px;
+  height: 136px;
+  margin-left: -88px;
+  z-index: 3;
+  transform-origin: 50% 100%;
+}
+
+.gb--idle .gb__box {
+  animation: gb-wiggle 1.8s ease-in-out infinite;
+}
+
+.gb--charging .gb__box {
+  animation: gb-charge 0.65s ease-in forwards;
+}
+
+.gb--open .gb__box {
+  animation: gb-squash 0.55s ease-out;
+}
+
+.gb__body {
+  position: absolute;
+  left: 10px;
+  bottom: 0;
+  width: 156px;
+  height: 104px;
+  border-radius: 6px 6px 16px 16px;
+  background: linear-gradient(90deg, var(--gb-box-dark) 0%, var(--gb-box) 30%, var(--gb-box-light) 50%, var(--gb-box) 70%, var(--gb-box-dark) 100%);
+  box-shadow: inset 0 16px 18px -10px rgba(0, 0, 0, 0.28), inset 0 -8px 14px -8px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.gb__body::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  margin-left: -14px;
+  background: linear-gradient(90deg, var(--gb-ribbon-dark), var(--gb-ribbon) 45%, #ffffff 50%, var(--gb-ribbon) 55%, var(--gb-ribbon-dark));
+  z-index: 1;
+}
+
+.gb__body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 2px, transparent 2.5px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+/* light leaking out of the box top while charging / after opening */
+.gb__inner-light {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30px;
+  height: 60px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(221, 249, 245, 0.95), transparent 70%);
+  opacity: 0;
+  z-index: 2;
+}
+
+.gb--charging .gb__inner-light {
+  animation: gb-leak 0.65s ease-in forwards;
+}
+
+.gb--open .gb__inner-light {
+  opacity: 1;
+  animation: gb-leak-fade 1.4s 0.3s ease-out forwards;
+}
+
+.gb__lid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 176px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--gb-box-dark) 0%, var(--gb-box-light) 35%, #51DCCD 50%, var(--gb-box-light) 65%, var(--gb-box-dark) 100%);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  transform-origin: 50% 100%;
+}
+
+.gb__lid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  margin-left: -15px;
+  background: linear-gradient(90deg, var(--gb-ribbon-dark), var(--gb-ribbon) 45%, #ffffff 50%, var(--gb-ribbon) 55%, var(--gb-ribbon-dark));
+}
+
+.gb--idle .gb__lid {
+  animation: gb-lid-hop 1.8s ease-in-out infinite;
+}
+
+.gb--charging .gb__lid {
+  animation: gb-lid-rattle 0.09s linear infinite;
+}
+
+.gb--open .gb__lid {
+  animation: gb-lid-pop 0.85s cubic-bezier(0.25, 0.7, 0.35, 1) forwards;
+}
+
+/* Bow */
+.gb__bow {
+  position: absolute;
+  bottom: 30px;
+  width: 48px;
+  height: 36px;
+  border: 9px solid var(--gb-ribbon);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: inset 0 -3px 0 var(--gb-ribbon-dark), 0 3px 4px rgba(0, 0, 0, 0.12);
+}
+
+.gb__bow--l {
+  left: 50%;
+  margin-left: -48px;
+  transform: rotate(-24deg);
+  transform-origin: 100% 100%;
+}
+
+.gb__bow--r {
+  left: 50%;
+  transform: rotate(24deg);
+  transform-origin: 0 100%;
+}
+
+.gb__tail {
+  position: absolute;
+  top: -4px;
+  width: 12px;
+  height: 30px;
+  background: var(--gb-ribbon-dark);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+.gb__tail--l {
+  left: 50%;
+  margin-left: -16px;
+  transform: rotate(22deg);
+  transform-origin: 50% 0;
+}
+
+.gb__tail--r {
+  left: 50%;
+  margin-left: 4px;
+  transform: rotate(-22deg);
+  transform-origin: 50% 0;
+}
+
+.gb__knot {
+  position: absolute;
+  left: 50%;
+  bottom: 27px;
+  width: 22px;
+  height: 18px;
+  margin-left: -11px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, var(--gb-ribbon), var(--gb-ribbon-dark));
+}
+
+/* ---------- Flash ---------- */
+
+.gb__flash {
+  position: absolute;
+  left: 50%;
+  bottom: 110px;
+  width: 60px;
+  height: 60px;
+  margin: 0 0 -30px -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(221, 249, 245, 0.9) 35%, transparent 70%);
+  opacity: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.gb--open .gb__flash {
+  animation: gb-flash 0.6s ease-out forwards;
+}
+
+/* ---------- Confetti burst ---------- */
+
+.gb__confetti {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.gb__piece {
+  position: absolute;
+  left: -4px;
+  top: -6px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+}
+
+.gb__piece--1 {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.gb__piece--2 {
+  width: 4px;
+  height: 18px;
+}
+
+.gb__piece--3 {
+  width: 14px;
+  height: 14px;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.gb--open .gb__piece {
+  animation: gb-burst 1.5s var(--d) cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
+}
+
+/* ---------- Full-screen confetti rain ---------- */
+
+.gb__rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.gb__drop {
+  position: absolute;
+  top: -24px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  animation: gb-fall var(--t) var(--d) cubic-bezier(0.3, 0.2, 0.6, 1) forwards;
+}
+
+.gb__drop--1 {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.gb__drop--2 {
+  width: 5px;
+  height: 20px;
+}
+
+/* ---------- Ground shadow ---------- */
+
+.gb__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 170px;
+  height: 18px;
+  margin-left: -85px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(8, 31, 36, 0.28), transparent 70%);
+  z-index: 1;
+}
+
+.gb--idle .gb__shadow {
+  animation: gb-shadow 1.8s ease-in-out infinite;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes gb-wiggle {
+  0%, 55%, 100% { transform: rotate(0) translateY(0); }
+  62% { transform: rotate(-5deg) translateY(-5px); }
+  70% { transform: rotate(5deg) translateY(-8px); }
+  78% { transform: rotate(-4deg) translateY(-4px); }
+  86% { transform: rotate(3deg) translateY(-1px); }
+  93% { transform: rotate(0) translateY(0); }
+}
+
+@keyframes gb-charge {
+  0% { transform: rotate(0) scale(1); }
+  10% { transform: rotate(-4deg) scale(1.02, 0.98); }
+  20% { transform: rotate(4deg) scale(1.03, 0.97); }
+  30% { transform: rotate(-6deg) scale(1.04, 0.96); }
+  40% { transform: rotate(6deg) scale(1.05, 0.95); }
+  50% { transform: rotate(-7deg) scale(1.06, 0.94); }
+  60% { transform: rotate(7deg) scale(1.07, 0.93); }
+  70% { transform: rotate(-8deg) scale(1.08, 0.92); }
+  80% { transform: rotate(8deg) scale(1.09, 0.9); }
+  90% { transform: rotate(-4deg) scale(1.1, 0.88); }
+  100% { transform: rotate(0) scale(1.12, 0.86); }
+}
+
+@keyframes gb-lid-hop {
+  0%, 60%, 100% { transform: translateY(0); }
+  70% { transform: translateY(-9px) rotate(-3deg); }
+  80% { transform: translateY(-3px) rotate(2deg); }
+  88% { transform: translateY(0); }
+}
+
+@keyframes gb-lid-rattle {
+  0% { transform: translateY(-3px) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+  100% { transform: translateY(-3px) rotate(-2deg); }
+}
+
+@keyframes gb-shadow {
+  0%, 55%, 100% { transform: scaleX(1); opacity: 1; }
+  70% { transform: scaleX(0.82); opacity: 0.65; }
+}
+
+@keyframes gb-lid-pop {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  25% { transform: translate(-8px, -70px) rotate(-18deg); opacity: 1; }
+  100% { transform: translate(-110px, -200px) rotate(-120deg); opacity: 0; }
+}
+
+@keyframes gb-squash {
+  0% { transform: scale(1.12, 0.86); }
+  35% { transform: scale(0.94, 1.08); }
+  65% { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes gb-rise {
+  0% { opacity: 0; transform: translateY(40px) scale(0.5) rotate(-6deg); }
+  20% { opacity: 1; }
+  70% { transform: translateY(-70px) scale(1.06) rotate(2deg); }
+  100% { opacity: 1; transform: translateY(-58px) scale(1) rotate(0); }
+}
+
+@keyframes gb-float {
+  0%, 100% { transform: translateY(-58px) rotate(0); }
+  50% { transform: translateY(-68px) rotate(-1.5deg); }
+}
+
+@keyframes gb-shine {
+  0% { left: -60%; }
+  45%, 100% { left: 130%; }
+}
+
+@keyframes gb-burst {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.6); }
+  60% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.2), calc(var(--y) + 90px)) rotate(calc(var(--r) * 1.6)) scale(0.8); }
+}
+
+@keyframes gb-fall {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+  50% { transform: translate3d(var(--sway), 55vh, 0) rotate(calc(var(--r) * 0.5)); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(calc(var(--sway) * -0.5), 110vh, 0) rotate(var(--r)); }
+}
+
+@keyframes gb-beam {
+  0% { opacity: 0; transform: rotate(var(--a)) scaleY(0); }
+  25% { opacity: 1; transform: rotate(var(--a)) scaleY(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) scaleY(1.15); }
+}
+
+@keyframes gb-flash {
+  0% { opacity: 1; transform: scale(0.5); }
+  40% { opacity: 1; transform: scale(5); }
+  100% { opacity: 0; transform: scale(7); }
+}
+
+@keyframes gb-leak {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes gb-leak-fade {
+  to { opacity: 0.35; }
+}
+
+@keyframes gb-glow-charge {
+  to { opacity: 0.5; transform: scale(0.6); }
+}
+
+@keyframes gb-glow-in {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gb-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@keyframes gb-twinkle {
+  0%, 100% { transform: scale(0) rotate(0); opacity: 0; }
+  50% { transform: scale(var(--s)) rotate(90deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb *,
+  .gb *::before {
+    animation-iteration-count: 1 !important;
+  }
+
+  .gb__rain {
+    display: none;
+  }
+}
+
+/* very narrow phones (Galaxy Fold, small Androids): shrink the whole gift */
+@media (max-width: 340px) {
+  .gb {
+    zoom: 0.86;
+  }
+}
+
+@media (max-width: 290px) {
+  .gb {
+    zoom: 0.76;
+  }
+}

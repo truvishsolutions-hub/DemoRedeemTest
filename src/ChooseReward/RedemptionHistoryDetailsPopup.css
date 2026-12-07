@@ -1,0 +1,1303 @@
+/* =========================================
+   POPUP OVERLAY
+========================================= */
+
+.history-detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.history-detail-card {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: calc(100vh - 32px);
+
+  overflow-y: auto;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+
+.history-detail-close {
+  position: absolute;
+  top: 7px;
+  right: 11px;
+  z-index: 2;
+
+  width: 30px;
+  height: 30px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #53636b;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.history-detail-close:hover {
+  background: rgba(14, 74, 99, 0.08);
+}
+
+/* =========================================
+   MAIN POPUP
+========================================= */
+
+.history-popup-card {
+  width: 92%;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+
+  background: #E2ECEE;
+  border-radius: 16px;
+  padding: 16px;
+
+  position: relative;
+  border: 2px solid #83DED4;
+  box-sizing: border-box;
+}
+
+.history-popup-card h3 {
+  text-align: center;
+  margin: 5px 0 16px;
+
+  font-size: 17px;
+  font-weight: 700;
+  color: #0D2C33;
+}
+
+/* =========================================
+   CODE / VOUCHER TABS
+========================================= */
+
+.history-tabs {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+
+  padding: 5px;
+  margin-bottom: 18px;
+
+  background: #d4e3e6;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.history-tab {
+  flex: 1;
+  min-height: 43px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #53636b;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-tab:hover {
+  background: rgba(14, 74, 99, 0.08);
+}
+
+.history-tab.active {
+  background: #0e4a63;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(14, 74, 99, 0.18);
+}
+
+.history-tab:focus-visible,
+.history-detail-close:focus-visible {
+  outline: 2px solid #11B6A3;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   CODE TAB
+========================================= */
+
+.history-code-section {
+  width: 100%;
+}
+
+.history-code-header {
+  padding: 18px;
+
+  background: #f5fafc;
+  border: 1px solid #e3edf1;
+  border-radius: 14px;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.history-code-header > span {
+  display: block;
+
+  color: #68818d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.history-code-header h2 {
+  margin: 10px 0 5px;
+
+  color: #0e4a63;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.history-code-header small {
+  color: #6c7e87;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.history-code-field {
+  min-width: 0;
+  padding: 13px;
+
+  border: 1px solid #e6edf0;
+  border-radius: 12px;
+  background: #ffffff;
+
+  overflow-wrap: anywhere;
+}
+
+.history-code-field > span:first-child,
+.history-code-expiry > span {
+  display: block;
+
+  font-size: 12px;
+  font-weight: 600;
+  color: #75848c;
+
+  margin-bottom: 8px;
+}
+
+.history-code-field > strong,
+.history-code-expiry > strong {
+  display: block;
+
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d2e39;
+
+  overflow-wrap: anywhere;
+}
+
+.history-code-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 10px;
+  padding: 6px 10px;
+
+  border: 1px solid #d9e4e9;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #0e4a63;
+
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-code-copy:hover {
+  background: #edf7f8;
+}
+
+.history-code-status {
+  display: inline-block;
+
+  padding: 7px 10px;
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.history-code-expiry {
+  margin-top: 12px;
+  padding: 14px;
+
+  border: 1px solid #e6edf0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+/* =========================================
+   VOUCHER TAB
+========================================= */
+
+.history-voucher-section {
+  width: 100%;
+}
+
+.history-voucher-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.history-voucher-box img {
+  max-width: 130px;
+  max-height: 44px;
+
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.history-voucher-box h4 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #3B6067;
+  margin: 6px 0;
+}
+
+.history-voucher-fallback {
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 10px;
+  border-radius: 50%;
+
+  background: #DFE9EA;
+  color: #113740;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* =========================================
+   VOUCHER SEPARATOR
+========================================= */
+
+.voucher-separator {
+  position: relative;
+  margin: 14px 0;
+
+  display: flex;
+  align-items: center;
+}
+
+.dashed-line {
+  width: 100%;
+  border-top: 1.5px dashed rgba(129, 159, 164, 0.55);
+}
+
+.cut {
+  width: 16px;
+  height: 16px;
+
+  background: #E2ECEE;
+  border-radius: 50%;
+
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cut.left {
+  left: -22px;
+}
+
+.cut.right {
+  right: -22px;
+}
+
+/* =========================================
+   VOUCHER AMOUNT
+========================================= */
+
+.amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: #11B6A3;
+  margin: 10px 0 14px;
+}
+
+/* =========================================
+   COPY PANEL
+========================================= */
+
+.history-copy-panel {
+  margin-top: 14px;
+  background: #E2ECEE;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.history-copy-field {
+  background: #DFE9EA;
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.history-copy-field + .history-copy-field {
+  margin-top: 10px;
+}
+
+.history-field-label {
+  display: block;
+  font-size: 12px;
+  color: #3B6067;
+  margin-bottom: 4px;
+}
+
+.history-field-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.history-field-value-row strong {
+  color: #0D2C33;
+  font-size: 18px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+/* =========================================
+   COPY BUTTON
+========================================= */
+
+.history-icon-copy-btn {
+  position: relative;
+
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #11B6A3;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-size: 13px;
+}
+
+.history-icon-copy-btn:hover {
+  transform: translateY(-1px);
+}
+
+.history-icon-copy-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.history-icon-copy-btn.copied {
+  background: #113740;
+}
+
+/* =========================================
+   COPY TOOLTIP
+========================================= */
+
+.history-icon-copy-btn::after {
+  content: attr(data-tooltip);
+
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: #0D2C33;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  padding: 5px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.history-icon-copy-btn:hover::after {
+  opacity: 1;
+}
+
+/* =========================================
+   BOTTOM ROW
+========================================= */
+
+.history-bottom-row {
+  margin-top: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-bottom-left {
+  flex: 1;
+  text-align: left;
+}
+
+/* =========================================
+   VALIDITY
+========================================= */
+
+.history-validity {
+  font-size: 13px;
+  color: #3B6067;
+}
+
+.history-validity strong {
+  color: #0D2C33;
+}
+
+/* =========================================
+   REDEEMED SUCCESS
+========================================= */
+
+.history-redeemed-success {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #113740;
+}
+
+/* =========================================
+   SHARE BUTTON
+========================================= */
+
+.history-share-btn {
+  min-width: 110px;
+  height: 44px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #11B6A3;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.history-share-btn:hover {
+  opacity: 0.95;
+}
+
+.history-share-btn:active {
+  transform: scale(0.97);
+}
+
+.history-share-btn svg {
+  font-size: 20px;
+}
+
+/* =========================================
+   NO VOUCHER
+========================================= */
+
+.history-no-voucher {
+  text-align: center;
+  padding: 35px 15px;
+  color: #75848c;
+}
+
+.history-no-voucher h4 {
+  margin-bottom: 8px;
+  color: #0e4a63;
+}
+
+.history-no-voucher p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   REDEMPTION PROCESS
+========================================= */
+
+.history-process {
+  margin-top: 12px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.history-process h4 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0D2C33;
+}
+
+.history-process ol {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.history-process ol li {
+  font-size: 13px;
+  color: #3B6067;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.history-process p {
+  margin: 0;
+  color: #3B6067;
+  font-size: 13px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .history-detail-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .history-popup-card {
+    width: 94%;
+    max-width: 420px;
+    max-height: 88vh;
+    padding: 13px;
+  }
+
+  .history-code-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .history-code-field {
+    padding: 11px;
+  }
+
+  .history-code-field > strong {
+    font-size: 13px;
+  }
+
+  .history-field-value-row {
+    align-items: flex-start;
+  }
+
+  .history-field-value-row strong {
+    font-size: 16px;
+  }
+
+  .history-bottom-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .history-bottom-left {
+    text-align: center;
+  }
+
+  .history-share-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .history-code-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-popup-card {
+    padding: 11px;
+  }
+
+  .history-code-header h2 {
+    font-size: 19px;
+  }
+
+  .history-field-value-row strong {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   REDEEMED VOUCHERS INSIDE CODE DETAILS
+========================================= */
+
+.history-redeemed-vouchers {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #d5e0e3;
+}
+
+.history-redeemed-vouchers-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.history-redeemed-vouchers-heading h4 {
+  margin: 0;
+  color: #0e4a63;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.history-redeemed-vouchers-heading > span {
+  background: #e4f2f3;
+  color: #0e6570;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-redeemed-voucher-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-redeemed-voucher-item {
+  background: #ffffff;
+  border: 1px solid #dce7e9;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.history-redeemed-voucher-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #d5e0e3;
+}
+
+.history-redeemed-voucher-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.history-redeemed-voucher-brand img,
+.history-redeemed-voucher-brand .history-voucher-fallback {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f3f7f8;
+}
+
+.history-redeemed-voucher-brand > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.history-redeemed-voucher-brand strong {
+  color: #1d2e39;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.history-redeemed-voucher-brand small {
+  color: #718087;
+  font-size: 11px;
+}
+
+.history-redeemed-voucher-value {
+  color: #0e6570;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.history-redeemed-voucher-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  padding-top: 13px;
+}
+
+.history-redeemed-voucher-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.history-redeemed-voucher-info span {
+  color: #75838a;
+  font-size: 11px;
+}
+
+.history-redeemed-voucher-info strong {
+  color: #263c46;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.history-redeemed-voucher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.history-redeemed-voucher-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #b9d5dc;
+  border-radius: 7px;
+  background: #f3fafb;
+  color: #0e6570;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-redeemed-voucher-actions button:hover {
+  background: #e3f2f4;
+}
+
+@media (max-width: 480px) {
+  .history-redeemed-voucher-item {
+    padding: 11px;
+  }
+
+  .history-redeemed-voucher-info {
+    gap: 11px;
+  }
+
+  .history-redeemed-voucher-top {
+    align-items: flex-start;
+  }
+
+  .history-redeemed-voucher-value {
+    font-size: 12px;
+  }
+}
+
+/* Vouchers shown inside CODE details */
+
+.history-code-vouchers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.history-code-vouchers .history-voucher-box {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.history-code-vouchers .history-process {
+  margin-top: 12px;
+}
+/* =========================================
+   CODE TAB - MULTIPLE BRAND NAMES
+========================================= */
+
+.history-code-brands-field {
+  min-width: 0;
+}
+
+.history-code-brand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.history-code-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #d8eef0;
+  color: #0e4a63;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   POPUP OVERLAY
+========================================= */
+
+.history-detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.48);
+}
+
+/* =========================================
+   POPUP CARD
+========================================= */
+
+.history-detail-card {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: calc(100vh - 32px);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+}
+
+.history-popup-card {
+  width: 92%;
+  max-width: 420px;
+  max-height: 85vh;
+
+  overflow-y: auto;
+  position: relative;
+
+  background: #E2ECEE;
+  border: 2px solid #83DED4;
+  border-radius: 16px;
+
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.history-popup-card h3 {
+  text-align: center;
+  margin: 5px 0 16px;
+
+  font-size: 17px;
+  font-weight: 700;
+  color: #0D2C33;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.history-detail-close {
+  position: absolute;
+  top: 7px;
+  right: 11px;
+  z-index: 2;
+
+  width: 30px;
+  height: 30px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #53636b;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.history-detail-close:hover {
+  background: rgba(14, 74, 99, 0.08);
+}
+
+.history-detail-close:focus-visible {
+  outline: 2px solid #11B6A3;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   CODE SECTION
+========================================= */
+
+.history-code-section {
+  width: 100%;
+}
+
+/* =========================================
+   CODE HEADER
+========================================= */
+
+.history-code-header {
+  padding: 18px;
+
+  background: #f5fafc;
+  border: 1px solid #e3edf1;
+  border-radius: 14px;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.history-code-header > span {
+  display: block;
+
+  color: #68818d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.history-code-header h2 {
+  margin: 10px 0 5px;
+
+  color: #0e4a63;
+  font-size: 22px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.history-code-header small {
+  color: #6c7e87;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   CODE DETAILS GRID
+========================================= */
+
+.history-code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.history-code-field {
+  min-width: 0;
+
+  padding: 13px;
+
+  border: 1px solid #e6edf0;
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.history-code-field > span:first-child,
+.history-code-expiry > span {
+  display: block;
+
+  font-size: 12px;
+  font-weight: 600;
+  color: #75848c;
+
+  margin-bottom: 8px;
+}
+
+.history-code-field > strong,
+.history-code-expiry > strong {
+  display: block;
+
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d2e39;
+
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* =========================================
+   CODE COPY BUTTON
+========================================= */
+
+.history-code-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 10px;
+  padding: 6px 10px;
+
+  border: 1px solid #d9e4e9;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #0e4a63;
+
+  cursor: pointer;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.history-code-copy:hover {
+  background: #edf7f8;
+}
+
+.history-code-copy:focus-visible {
+  outline: 2px solid #11B6A3;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   CODE STATUS
+========================================= */
+
+.history-code-status {
+  display: inline-block;
+
+  padding: 7px 10px;
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+/* Status colors */
+
+.history-code-status.redeemed {
+  background: #fde5e5;
+  color: #c62828;
+}
+
+.history-code-status.partial {
+  background: #fff0d9;
+  color: #c77700;
+}
+
+.history-code-status.active {
+  background: #dcf5e5;
+  color: #218344;
+}
+
+.history-code-status.expired {
+  background: #e7eaec;
+  color: #68747b;
+}
+
+.history-code-status.default {
+  background: #e5eff1;
+  color: #49616a;
+}
+
+/* =========================================
+   EXPIRY DETAILS
+========================================= */
+
+.history-code-expiry {
+  margin-top: 12px;
+  padding: 14px;
+
+  border: 1px solid #e6edf0;
+  border-radius: 12px;
+
+  background: #ffffff;
+}
+
+.history-code-expiry > span {
+  margin-bottom: 8px;
+}
+
+.history-code-expiry > strong {
+  display: block;
+
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d2e39;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   MULTIPLE BRAND NAMES
+========================================= */
+
+.history-code-brands-field {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+.history-code-brand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 8px;
+}
+
+.history-code-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 13px;
+
+  border-radius: 20px;
+
+  background: #d8eef0;
+  color: #0e4a63;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .history-detail-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .history-popup-card {
+    width: 94%;
+    max-width: 420px;
+    max-height: 88vh;
+
+    padding: 13px;
+  }
+
+  .history-code-header {
+    padding: 15px;
+  }
+
+  .history-code-header h2 {
+    font-size: 20px;
+  }
+
+  .history-code-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .history-code-field {
+    padding: 11px;
+  }
+
+  .history-code-field > strong {
+    font-size: 13px;
+  }
+
+  .history-code-brand-chip {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .history-popup-card {
+    padding: 11px;
+  }
+
+  .history-code-header h2 {
+    font-size: 18px;
+  }
+
+  .history-code-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-code-brands-field {
+    grid-column: auto;
+  }
+
+  .history-code-field > strong,
+  .history-code-expiry > strong {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .history-code-copy {
+    transition: none;
+  }
+}

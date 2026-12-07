@@ -1,0 +1,777 @@
+/* ===== Overlay ===== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+  z-index: 3000;
+}
+
+/* optional */
+.details-overlay {
+  z-index: 4000;
+}
+
+/* ===== Popup Card ===== */
+.popup-card {
+  width: 92%;
+  max-width: 360px;
+  background: #E2ECEE;
+  border-radius: 18px;
+  padding: 14px;
+  position: relative;
+  border: 2px solid #83DED4;
+}
+
+/* ===== Close Button ===== */
+.popup-close {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: #789296;
+}
+
+/* ===== Heading ===== */
+.popup-card h3 {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0D2C33;
+}
+
+/* ===== Voucher Box ===== */
+.voucher-box {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+
+/* Brand Logo */
+.voucher-box img {
+  height: 44px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+/* Brand Name */
+.voucher-box h4 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #3B6067;
+  margin: 6px 0;
+}
+
+/* ===== Ticket Separator ===== */
+.voucher-separator {
+  position: relative;
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+}
+
+.dashed-line {
+  width: 100%;
+  border-top: 1.5px dashed rgba(129, 159, 164, 0.55);
+}
+
+.cut {
+  width: 16px;
+  height: 16px;
+  background: #E2ECEE;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cut.left {
+  left: -22px;
+}
+
+.cut.right {
+  right: -22px;
+}
+
+/* ===== Amount ===== */
+.amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: #11B6A3;
+  margin: 10px 0 14px;
+}
+
+/* ===== Code Box ===== */
+.code-box {
+  background: #E2ECEE;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+}
+
+.code-box > div {
+  background: #E2ECEE;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.code-box > div:last-child {
+  margin-bottom: 0;
+}
+
+.code-box label {
+  display: block;
+  font-size: 12px;
+  color: #3B6067;
+  margin-bottom: 4px;
+}
+
+.code-box span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0D2C33;
+  word-break: break-all;
+}
+
+/* ===== Copy Row ===== */
+.copy-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.copy-value-row span {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0D2C33;
+  word-break: break-all;
+}
+
+/* ===== Copy Button ===== */
+.copy-icon-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #11B6A3;
+  font-size: 17px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+.copy-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.copy-icon-btn.copied {
+  color: #113740;
+}
+
+/* ===== Buttons Row ===== */
+.voucher-btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* ===== Shop Button ===== */
+.shop-btn {
+  flex: 1;
+  background: linear-gradient(90deg, #11B6A3, #11B6A3);
+  color: #fff;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 12px;
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Share Button ===== */
+.share-btn {
+  flex: 1;
+  border: 2px solid #11B6A3;
+  background: #ffffff;
+  color: #11B6A3;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  transition: 0.2s ease;
+}
+
+.share-btn:hover {
+  background: #D8F5F1;
+}
+
+/* ===== Expiry ===== */
+.expiry {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #6B8588;
+  text-align: center;
+}
+
+.expiry-date {
+  color: #0D2C33;
+  font-weight: 600;
+}
+
+/* ===== Redemption Process ===== */
+.process {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.process h4 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0D2C33;
+}
+
+.process ol {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.process ol li {
+  font-size: 13px;
+  color: #3B6067;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+/* =========================
+TOP SUCCESS
+========================= */
+
+.top-success {
+  position: fixed;
+
+  top: -120px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: calc(100% - 30px);
+  max-width: 420px;
+
+  background: white;
+
+  border-radius: 22px;
+
+  padding: 16px 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+  z-index: 10000;
+
+  transition: 0.45s ease;
+}
+
+.show-success {
+  top: 20px;
+}
+
+.success-icon {
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+
+  background: #11B6A3;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+  font-weight: bold;
+
+  flex-shrink: 0;
+}
+
+.top-success h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0D2C33;
+  margin-bottom: 4px;
+}
+
+.top-success p {
+  font-size: 14px;
+  color: #6B8588;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   VOUCHER READY – sheet on phones, centred card on desktop
+========================================================= */
+.rdp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(8, 31, 36, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: rdp-fade 0.25s ease-out;
+}
+
+.rdp-overlay * {
+  font-family: "Manrope", "Lato", sans-serif;
+  box-sizing: border-box;
+}
+
+.rdp-sheet {
+  position: relative;
+  width: 100%;
+  max-height: 94vh;
+  max-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(180deg, #DDF9F5 0%, #F4FBFA 26%, #ffffff 60%);
+  box-shadow: 0 -16px 50px rgba(8, 31, 36, 0.3);
+  animation: rdp-up 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+  color: #0D2C33;
+}
+
+.rdp-handle {
+  width: 46px;
+  height: 5px;
+  border-radius: 999px;
+  background: #C9DCDD;
+  margin: 10px auto 0;
+  flex-shrink: 0;
+}
+
+.rdp-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #3B6067;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(13, 44, 51, 0.1);
+}
+
+.rdp-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
+}
+
+.rdp-hero {
+  text-align: center;
+  padding: 10px 24px 18px;
+}
+
+.rdp-badge {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #11B6A3, #27D3C1);
+  box-shadow: 0 0 0 8px rgba(39, 211, 193, 0.18), 0 12px 26px rgba(17, 182, 163, 0.4);
+  animation: rdp-pop 0.6s 0.15s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.rdp-badge path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: rdp-tick 0.5s 0.55s ease-out forwards;
+}
+
+.rdp-hero h3 {
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.rdp-hero p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6B8588;
+}
+
+.rdp-ticket {
+  position: relative;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #DFE9EA;
+  box-shadow: 0 14px 34px rgba(13, 44, 51, 0.1);
+  overflow: hidden;
+  animation: rdp-rise 0.55s 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+.rdp-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #11B6A3, #27D3C1, #E5B567);
+}
+
+.rdp-ticket__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px 14px;
+}
+
+.rdp-ticket__logo {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #DFE9EA;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(13, 44, 51, 0.08);
+}
+
+.rdp-ticket__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rdp-ticket__logo span {
+  font-size: 24px;
+  font-weight: 800;
+  color: #11B6A3;
+}
+
+.rdp-ticket__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.rdp-ticket__info span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #819FA4;
+}
+
+.rdp-ticket__info h4 {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0D2C33;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rdp-ticket__amount {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.rdp-ticket__amount small {
+  display: block;
+  font-size: 11px;
+  color: #819FA4;
+  font-weight: 700;
+}
+
+.rdp-ticket__amount strong {
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #11B6A3;
+}
+
+.rdp-ticket__sep {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.rdp-dash {
+  flex: 1;
+  margin: 0 18px;
+  border-top: 2px dashed #DFE9EA;
+}
+
+.rdp-cut {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #F4FBFA;
+  border: 1px solid #DFE9EA;
+}
+
+.rdp-cut--l { left: -11px; }
+.rdp-cut--r { right: -11px; }
+
+.rdp-ticket__codes {
+  display: grid;
+  gap: 10px;
+  padding: 10px 16px 4px;
+}
+
+.rdp-copy {
+  border-radius: 14px;
+  background: #F0FBF9;
+  border: 1.5px dashed #83DED4;
+  padding: 10px 12px 10px 14px;
+}
+
+.rdp-copy__label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6B8588;
+  margin-bottom: 2px;
+}
+
+.rdp-copy__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rdp-copy__row strong {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0D2C33;
+  word-break: break-all;
+}
+
+.rdp-copy__btn {
+  flex-shrink: 0;
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: #11B6A3;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.rdp-copy__btn svg {
+  font-size: 15px;
+}
+
+.rdp-copy__btn:active {
+  transform: scale(0.95);
+}
+
+.rdp-copy__btn.is-copied {
+  background: #0D2C33;
+}
+
+.rdp-copy__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.rdp-expiry {
+  margin: 0;
+  padding: 12px 16px 16px;
+  font-size: 13px;
+  color: #6B8588;
+  text-align: center;
+}
+
+.rdp-expiry strong {
+  color: #0D2C33;
+}
+
+.rdp-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.rdp-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.rdp-btn:active {
+  transform: scale(0.98);
+}
+
+.rdp-btn--primary {
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(90deg, #11B6A3 0%, #27D3C1 100%);
+  box-shadow: 0 12px 24px rgba(17, 182, 163, 0.32);
+}
+
+.rdp-btn--ghost {
+  border: 2px solid #11B6A3;
+  background: #ffffff;
+  color: #11B6A3;
+}
+
+.rdp-steps {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #DFE9EA;
+}
+
+.rdp-steps h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.rdp-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.rdp-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.rdp-steps li span {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #D8F5F1;
+  color: #11B6A3;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rdp-steps li p {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3B6067;
+}
+
+@keyframes rdp-fade { from { opacity: 0; } }
+@keyframes rdp-up { from { transform: translateY(100%); } }
+@keyframes rdp-pop { from { transform: scale(0); } }
+@keyframes rdp-tick { to { stroke-dashoffset: 0; } }
+@keyframes rdp-rise { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+@keyframes rdp-in { from { opacity: 0; transform: translateY(20px) scale(0.96); } }
+
+@media (min-width: 640px) {
+  .rdp-overlay {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .rdp-sheet {
+    max-width: 460px;
+    max-height: 90vh;
+    border-radius: 28px;
+    overflow: hidden;
+    animation: rdp-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+  }
+
+  .rdp-handle {
+    display: none;
+  }
+
+  .rdp-scroll {
+    padding: 20px 26px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rdp-sheet,
+  .rdp-badge,
+  .rdp-badge path,
+  .rdp-ticket,
+  .rdp-overlay {
+    animation: none;
+  }
+
+  .rdp-badge path {
+    stroke-dashoffset: 0;
+  }
+}
