@@ -18,6 +18,25 @@ import {
 // API base URL is configured centrally in the root .env file.
 const CUSTOMER_TOKEN_KEY = "truvish_customer_token";
 
+// Convert a company logo filename/path from the branding API into a URL
+// served by the backend. Complete http(s) URLs are preserved as-is.
+const resolveBackendAssetUrl = (value) => {
+  const raw = String(value || "").trim();
+  if (!raw) return null;
+
+  if (/^https?:\/\//i.test(raw)) {
+    return raw;
+  }
+
+  const base = String(API_BASE_URL || "").replace(/\/+$/, "");
+  if (!base) return null;
+
+  const path = raw.replace(/^\/+/, "");
+  const assetPath = path.startsWith("uploads/") ? path : `uploads/${path}`;
+
+  return `${base}/${assetPath}`;
+};
+
 // ---------------------------------------------------------
 // SAFE SESSION STORAGE HELPERS
 // ---------------------------------------------------------
@@ -568,7 +587,11 @@ const App = () => {
     fetchCompanyRedemptionBrand(redemptionSlug, controller.signal)
         .then((brand) => {
           if (!active) return;
-          setCompanyBranding(brand);
+
+          setCompanyBranding({
+            ...brand,
+            logoUrl: resolveBackendAssetUrl(brand?.logoUrl),
+          });
         })
         .catch((error) => {
           if (!active || error?.name === "AbortError") return;
